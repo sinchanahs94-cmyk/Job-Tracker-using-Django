@@ -18,7 +18,7 @@
     {% csrf_token %}
 
     <label>Company Name</label>
-    <input type="text" name="company" value="{{ job.company }}" class="form-control">
+    <input type="text" name="company" value="{{ job.company_name }}" class="form-control">
 
     <label>Role</label>
     <input type="text" name="role" value="{{ job.role }}" class="form-control">
@@ -31,7 +31,8 @@
         <option {% if job.status == "Rejected" %}selected{% endif %}>Rejected</option>
     </select>
 
-    <button>Update</button>
+   <button class="btn btn-success mt-3">Update</button>
+<a href="/" class="btn btn-secondary mt-3">Cancel</a>
 </form>
 
         </div>
