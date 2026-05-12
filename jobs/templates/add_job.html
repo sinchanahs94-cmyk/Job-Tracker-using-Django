@@ -37,6 +37,35 @@
                         <option>Rejected</option>
                     </select>
                 </div>
+<div class="mb-3">
+    <label>Company Name</label>
+    <input type="text" name="company" class="form-control" required>
+</div>
+
+<div class="mb-3">
+    <label>Role</label>
+    <input type="text" name="role" class="form-control" required>
+</div>
+
+<div class="mb-3">
+    <label>Status</label>
+    <select name="status" class="form-control">
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Selected">Selected</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>Location</label>
+    <input type="text" name="location" class="form-control" placeholder="e.g. Bengaluru / Remote">
+</div>
+
+<div class="mb-3">
+    <label>Notes</label>
+    <textarea name="notes" class="form-control" rows="2" placeholder="Salary, contact, anything..."></textarea>
+</div>
 
                 <button type="submit" class="btn btn-primary">Save Job</button>
                 <a href="/" class="btn btn-secondary">Back</a>

@@ -16,7 +16,16 @@ def home(request):
     if status:
         jobs = jobs.filter(status=status)
 
-    return render(request, "home.html", {"jobs": jobs})
+    interview_count = Job.objects.filter(status="Interview").count()
+    selected_count = Job.objects.filter(status="Selected").count()
+    rejected_count = Job.objects.filter(status="Rejected").count()
+
+    return render(request, "home.html", {
+        "jobs": jobs,
+        "interview_count": interview_count,
+        "selected_count": selected_count,
+        "rejected_count": rejected_count,
+    })
 
 
 @login_required
@@ -26,6 +35,8 @@ def add_job(request):
             company_name=request.POST["company"],
             role=request.POST["role"],
             status=request.POST["status"],
+            location=request.POST.get("location", ""),
+            notes=request.POST.get("notes", ""),
         )
         return redirect("/")
 
@@ -40,6 +51,8 @@ def edit_job(request, id):
         job.company_name = request.POST["company"]
         job.role = request.POST["role"]
         job.status = request.POST["status"]
+        job.location = request.POST.get("location", "")
+        job.notes = request.POST.get("notes", "")
         job.save()
         return redirect("/")
 
